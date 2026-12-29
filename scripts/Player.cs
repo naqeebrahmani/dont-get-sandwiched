@@ -5,6 +5,7 @@ public partial class Player : CharacterBody3D
 {
 
     [Export] float speed = 2.0f;
+    [Export] float sprintSpeed = 3.0f;
     [Export] float jumpForce = 50.0f;
     [Export] float sensitivity = 1.0f;
 
@@ -47,7 +48,7 @@ public partial class Player : CharacterBody3D
 
             Vector3 dir = input.Rotated(Vector3.Up, Rotation.Y);
             
-            Velocity = dir * speed;
+            Velocity = dir * (Input.IsActionPressed("shift") ? sprintSpeed : speed);
         }
 
         //walk sound
@@ -58,6 +59,18 @@ public partial class Player : CharacterBody3D
         else if(Velocity.X == 0 && Velocity.Z == 0 && audioStream.Playing)
         {
             audioStream.Stop();
+        }
+
+        if(Velocity.X != 0 && Velocity.Z != 0)
+        {
+            if (Input.IsActionPressed("shift"))
+            {
+                audioStream.PitchScale = 1.5f;
+            }
+            else
+            {
+                audioStream.PitchScale = 1.0f;
+            }
         }
 
         //gravity
