@@ -5,8 +5,10 @@ public partial class Player : CharacterBody3D
 {
 
     [Export] float speed = 2.0f;
+    [Export] float jumpForce = 50.0f;
     [Export] float sensitivity = 1.0f;
 
+    private AudioStreamPlayer3D audioStream;
 
     private Camera3D camera;
 
@@ -14,36 +16,70 @@ public partial class Player : CharacterBody3D
     public override void _Ready()
     {
        camera = GetNode<Camera3D>("Camera");
+       audioStream = GetNode<AudioStreamPlayer3D>("AudioStreamPlayer3D");
        Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
     public override void _PhysicsProcess(double delta)
-    {
-        Vector3 input = new Vector3(0, 0, 0);
+    {   
+        if(Velocity.Y == 0)
+        {
+            Vector3 input = new Vector3(0, 0, 0);
 
-        if (Input.IsActionPressed("w"))
-        {
-            input.Z -= 1;
-        }
-        if (Input.IsActionPressed("a"))
-        {
-            input.X -= 1;
-        }
-        if (Input.IsActionPressed("s"))
-        {
-            input.Z += 1;
-        }
-        if (Input.IsActionPressed("d"))
-        {
-            input.X += 1;
+            if (Input.IsActionPressed("w"))
+            {
+                input.Z -= 1;
+            }
+            if (Input.IsActionPressed("a"))
+            {
+                input.X -= 1;
+            }
+            if (Input.IsActionPressed("s"))
+            {
+                input.Z += 1;
+            }
+            if (Input.IsActionPressed("d"))
+            {
+                input.X += 1;
+            }
+
+            input = input.Normalized();
+
+            Vector3 dir = input.Rotated(Vector3.Up, Rotation.Y);
+            
+            Velocity = dir * speed;
         }
 
-        input = input.Normalized();
+        //walk sound
+        if(Velocity.X != 0 && Velocity.Z != 0 && !audioStream.Playing)
+        {
+            audioStream.Play();
+        }
+        else if(Velocity.X == 0 && Velocity.Z == 0 && audioStream.Playing)
+        {
+            audioStream.Stop();
+        }
 
-        Vector3 dir = input.Rotated(Vector3.Up, Rotation.Y);
+        //gravity
+		if (!IsOnFloor())
+		{
+			Velocity += GetGravity() * 0.2f; //multiplying with 0.2 because the player was falling really fast otherwise
+		}
+
+		//jump
+		if (Input.IsActionJustPressed("ui_accept") && IsOnFloor())
+		{
+			Velocity = new Vector3(Velocity.X, jumpForce, Velocity.Z);
+
+            //pausing walk audio
+            audioStream.Stop();
+		}
+
+
+
+    
         
-        Velocity = dir * speed;
-
+        
         
         MoveAndSlide();
     }

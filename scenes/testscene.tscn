@@ -33,10 +33,5 @@ transform = Transform3D(0.12, 0, 0, 0, 2.0050576, 0, 0, 0, 0.12, -2.9628925, 0.5
 use_collision = true
 size = Vector3(9.964111, 0.86279297, 7.9301147)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1168255607]
-transform = Transform3D(0.12, 0, 0, 0, 2.0050576, 0, 0, 0, 0.12, 1.8342638, 0.34691405, 0.42367637)
-use_collision = true
-size = Vector3(9.964111, 0.86279297, 7.9301147)
-
 [node name="CharacterBody3D" parent="." unique_id=27058569 instance=ExtResource("1_7y2xs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7559686, 0, 0)
