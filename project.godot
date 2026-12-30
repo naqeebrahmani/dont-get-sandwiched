@@ -15,6 +15,10 @@ run/main_scene="uid://7genkn31odws"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://cd7xqyh3j4c5t"
+
 [display]
 
 window/size/viewport_width=1280

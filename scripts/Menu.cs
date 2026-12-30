@@ -13,6 +13,7 @@ public partial class Menu : Node2D
 	{
 		Input.MouseMode = Input.MouseModeEnum.Visible;
 		cam = GetNode<Camera2D>("Camera2D");
+		GD.Print(Global.sensitivity);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

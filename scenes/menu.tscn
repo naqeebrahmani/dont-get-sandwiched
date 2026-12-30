@@ -6,7 +6,7 @@
 [node name="Node2D" type="Node2D" unique_id=1111317911]
 script = ExtResource("1_vjb58")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=2062775769]
+[node name="background" type="TextureRect" parent="." unique_id=2062775769]
 offset_left = -104.0
 offset_top = -104.0
 offset_right = 1386.0
