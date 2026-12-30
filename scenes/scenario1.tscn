@@ -1,3 +1,14 @@
 [gd_scene format=3 uid="uid://cdrbvfj4vkyqf"]
 
+[ext_resource type="Texture2D" uid="uid://dehmfxah3hqv4" path="res://assets/scenario_01/dirty-concrete-floor-2k.jpg" id="1_hdxcx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wkr3m"]
+albedo_texture = ExtResource("1_hdxcx")
+uv1_scale = Vector3(100, 7.31, 1)
+
 [node name="Scenario1" type="Node3D" unique_id=720234036]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1292414752]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -2.2180382e-07, -5.07428)
+size = Vector3(100, 11.14856, 1)
+material = SubResource("StandardMaterial3D_wkr3m")

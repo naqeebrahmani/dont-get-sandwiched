@@ -1,9 +1,54 @@
 [gd_scene format=3 uid="uid://ce56ug138ym5l"]
 
-[node name="Menu" type="Control" unique_id=382369583]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[ext_resource type="Script" uid="uid://ddbmy5up23reh" path="res://scripts/Menu.cs" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://dl5f41mnpvhcm" path="res://assets/scenario_01/e5fac8e0-a8c3-4fab-aab0-3b832d74ecee.jpg" id="1_yqeox"]
+
+[node name="Node2D" type="Node2D" unique_id=1111317911]
+script = ExtResource("1_vjb58")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2062775769]
+offset_left = -104.0
+offset_top = -104.0
+offset_right = 1386.0
+offset_bottom = 831.0
+texture = ExtResource("1_yqeox")
+expand_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=429963873]
+position = Vector2(640, 359)
+limit_left = -100
+limit_top = -100
+limit_right = 1380
+limit_bottom = 800
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1699917210]
+
+[node name="Button" type="Button" parent="." unique_id=1729418554]
+offset_left = 600.0
+offset_top = 285.0
+offset_right = 700.0
+offset_bottom = 346.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.4849202, 0.4849202, 0.4849202, 1)
+theme_override_colors/font_hover_color = Color(0.2036809, 0.20368093, 0.2036809, 1)
+theme_override_font_sizes/font_size = 38
+text = "PLAY"
+flat = true
+
+[node name="Button2" type="Button" parent="." unique_id=1286209557]
+offset_left = 561.0
+offset_top = 350.0
+offset_right = 744.0
+offset_bottom = 411.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.4849202, 0.4849202, 0.4849202, 1)
+theme_override_colors/font_hover_color = Color(0.2036809, 0.20368093, 0.2036809, 1)
+theme_override_font_sizes/font_size = 38
+text = "SETTINGS"
+flat = true
+
+[connection signal="button_up" from="Button" to="." method="OnPlay"]
