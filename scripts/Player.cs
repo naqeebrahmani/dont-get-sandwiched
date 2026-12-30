@@ -9,7 +9,7 @@ public partial class Player : CharacterBody3D
     [Export] float jumpForce = 50.0f;
     [Export] float sensitivity = 1.0f;
 
-    private AudioStreamPlayer3D audioStream;
+    private AudioStreamPlayer audioStream;
 
     private Camera3D camera;
 
@@ -17,7 +17,7 @@ public partial class Player : CharacterBody3D
     public override void _Ready()
     {
        camera = GetNode<Camera3D>("Camera");
-       audioStream = GetNode<AudioStreamPlayer3D>("AudioStreamPlayer3D");
+       audioStream = GetNode<AudioStreamPlayer>("AudioStreamPlayer");
        Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
