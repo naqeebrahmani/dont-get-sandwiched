@@ -6,43 +6,43 @@
 [node name="Node2D" type="Node2D" unique_id=1111317911]
 script = ExtResource("1_vjb58")
 
-[node name="background" type="TextureRect" parent="." unique_id=2062775769]
+[node name="Background" type="TextureRect" parent="." unique_id=473936929]
 offset_left = -104.0
 offset_top = -104.0
 offset_right = 1386.0
 offset_bottom = 831.0
+mouse_filter = 2
 texture = ExtResource("1_yqeox")
 expand_mode = 1
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=429963873]
-position = Vector2(640, 359)
-limit_left = -100
-limit_top = -100
-limit_right = 1380
-limit_bottom = 800
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=1666958881]
+layout_mode = 0
+offset_right = 1490.0
+offset_bottom = 935.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.15294118)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1699917210]
-
-[node name="Button" type="Button" parent="." unique_id=1729418554]
+[node name="Play" type="Button" parent="." unique_id=1729418554]
 offset_left = 600.0
 offset_top = 285.0
 offset_right = 700.0
 offset_bottom = 346.0
-size_flags_horizontal = 0
-size_flags_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0.4849202, 0.4849202, 0.4849202, 1)
 theme_override_colors/font_hover_color = Color(0.2036809, 0.20368093, 0.2036809, 1)
 theme_override_font_sizes/font_size = 38
 text = "PLAY"
 flat = true
+metadata/_edit_use_anchors_ = true
 
-[node name="Button2" type="Button" parent="." unique_id=1286209557]
+[node name="Settings" type="Button" parent="." unique_id=1286209557]
 offset_left = 561.0
 offset_top = 350.0
 offset_right = 744.0
 offset_bottom = 411.0
-size_flags_horizontal = 0
+size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0.4849202, 0.4849202, 0.4849202, 1)
@@ -51,4 +51,12 @@ theme_override_font_sizes/font_size = 38
 text = "SETTINGS"
 flat = true
 
-[connection signal="button_up" from="Button" to="." method="OnPlay"]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=429963873]
+position = Vector2(640, 359)
+limit_left = -100
+limit_top = -100
+limit_right = 1380
+limit_bottom = 800
+
+[connection signal="button_up" from="Play" to="." method="OnPlay"]
+[connection signal="pressed" from="Settings" to="." method="OnSettings"]

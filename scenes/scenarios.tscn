@@ -1,3 +1,70 @@
 [gd_scene format=3 uid="uid://phm4ulxdtv86"]
 
+[ext_resource type="Script" uid="uid://qlxs63ispr05" path="res://scripts/Scenarios.cs" id="1_ikx5r"]
+[ext_resource type="Texture2D" uid="uid://dl5f41mnpvhcm" path="res://assets/scenario_01/e5fac8e0-a8c3-4fab-aab0-3b832d74ecee.jpg" id="1_iqdrm"]
+[ext_resource type="Texture2D" uid="uid://baa4qo2flkp7a" path="res://assets/return.png" id="3_lfg83"]
+[ext_resource type="Texture2D" uid="uid://dj6jnkxjvdya0" path="res://assets/return_hover.png" id="4_ngqr8"]
+
 [node name="Scenarios" type="Node2D" unique_id=827858435]
+script = ExtResource("1_ikx5r")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1866203362]
+offset_left = -104.0
+offset_top = -104.0
+offset_right = 1386.0
+offset_bottom = 831.0
+mouse_filter = 2
+texture = ExtResource("1_iqdrm")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=644592151]
+layout_mode = 0
+offset_right = 1490.0
+offset_bottom = 935.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1051953080]
+position = Vector2(640, 359)
+limit_left = -100
+limit_top = -100
+limit_right = 1380
+limit_bottom = 800
+
+[node name="Scenario1" type="ColorRect" parent="." unique_id=1018995892]
+offset_left = 106.0
+offset_top = 79.0
+offset_right = 501.0
+offset_bottom = 274.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.17254902)
+
+[node name="TextureButton" type="TextureButton" parent="Scenario1" unique_id=832447925]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 13.0
+offset_right = 207.0
+offset_bottom = 176.0
+
+[node name="Label" type="Label" parent="Scenario1/TextureButton" unique_id=139818585]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 25.0
+offset_right = 414.0
+offset_bottom = 101.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Scenario # 1
+The hallway"
+
+[node name="Return" type="TextureButton" parent="." unique_id=1420746760]
+offset_left = 32.0
+offset_top = 14.0
+offset_right = 96.0
+offset_bottom = 78.0
+texture_normal = ExtResource("3_lfg83")
+texture_hover = ExtResource("4_ngqr8")
+
+[connection signal="pressed" from="Return" to="." method="OnReturn"]

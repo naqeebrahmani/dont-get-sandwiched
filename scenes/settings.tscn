@@ -1,27 +1,71 @@
 [gd_scene format=3 uid="uid://bmmgjx2hvlobj"]
 
 [ext_resource type="Texture2D" uid="uid://dl5f41mnpvhcm" path="res://assets/scenario_01/e5fac8e0-a8c3-4fab-aab0-3b832d74ecee.jpg" id="1_5p8wc"]
+[ext_resource type="Script" uid="uid://dclcxkbi3orku" path="res://scripts/Settings.cs" id="1_f4mfi"]
+[ext_resource type="Texture2D" uid="uid://baa4qo2flkp7a" path="res://assets/return.png" id="2_6wm04"]
+[ext_resource type="Texture2D" uid="uid://dj6jnkxjvdya0" path="res://assets/return_hover.png" id="4_f4mfi"]
 
 [node name="Settings" type="Node2D" unique_id=316309488]
+script = ExtResource("1_f4mfi")
 
-[node name="background" type="TextureRect" parent="." unique_id=756447985]
+[node name="Background" type="TextureRect" parent="." unique_id=756447985]
 offset_left = -104.0
 offset_top = -104.0
 offset_right = 1386.0
 offset_bottom = 831.0
+mouse_filter = 2
 texture = ExtResource("1_5p8wc")
 expand_mode = 1
 
-[node name="ColorRect" type="ColorRect" parent="background" unique_id=356331955]
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=356331955]
 layout_mode = 0
 offset_right = 1490.0
 offset_bottom = 935.0
+mouse_filter = 2
 color = Color(0, 0, 0, 0.54901963)
 
-[node name="HSlider" type="HSlider" parent="." unique_id=1710937801]
-offset_left = 432.0
-offset_top = 124.0
-offset_right = 904.0
-offset_bottom = 208.0
+[node name="Sensitivity" type="Label" parent="." unique_id=604074208]
+offset_left = 491.0
+offset_top = 189.0
+offset_right = 640.0
+offset_bottom = 212.0
+text = "Mouse sensitivity:"
+
+[node name="LineEdit" type="LineEdit" parent="Sensitivity" unique_id=751103570]
+layout_mode = 0
+offset_left = 145.0
+offset_top = -3.0
+offset_right = 213.5
+offset_bottom = 28.0
+alignment = 1
+max_length = 4
+
+[node name="SensSlider" type="HSlider" parent="Sensitivity" unique_id=999058657]
+layout_mode = 0
+offset_left = -17.0
+offset_top = 36.0
+offset_right = 320.0
+offset_bottom = 54.0
+min_value = 0.01
 max_value = 10.0
-step = 0.1
+step = 0.01
+value = 0.01
+
+[node name="Return" type="TextureButton" parent="." unique_id=1662686631]
+offset_left = 32.0
+offset_top = 14.0
+offset_right = 96.0
+offset_bottom = 78.0
+texture_normal = ExtResource("2_6wm04")
+texture_hover = ExtResource("4_f4mfi")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1072636810]
+position = Vector2(640, 359)
+limit_left = -100
+limit_top = -100
+limit_right = 1380
+limit_bottom = 800
+
+[connection signal="text_submitted" from="Sensitivity/LineEdit" to="." method="OnSensTextChanged"]
+[connection signal="value_changed" from="Sensitivity/SensSlider" to="." method="OnSliderValueChanged"]
+[connection signal="pressed" from="Return" to="." method="OnReturn"]

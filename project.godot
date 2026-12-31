@@ -11,7 +11,6 @@ config_version=5
 [application]
 
 config/name="DONT_get_sandwiched"
-run/main_scene="uid://7genkn31odws"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
