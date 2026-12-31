@@ -5,6 +5,29 @@
 [ext_resource type="Texture2D" uid="uid://baa4qo2flkp7a" path="res://assets/return.png" id="3_lfg83"]
 [ext_resource type="Texture2D" uid="uid://dj6jnkxjvdya0" path="res://assets/return_hover.png" id="4_ngqr8"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cg2ot"]
+bg_color = Color(0.30980393, 0.30980393, 0.30980393, 0.5686275)
+border_width_left = 2
+border_width_top = 3
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lfg83"]
+bg_color = Color(0.30980393, 0.30980393, 0.30980393, 0.5686275)
+border_width_left = 2
+border_width_top = 3
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hwkfj"]
+bg_color = Color(0.30980393, 0.30980393, 0.30980393, 0.5686275)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 1
+
 [node name="Scenarios" type="Node2D" unique_id=827858435]
 script = ExtResource("1_ikx5r")
 
@@ -31,34 +54,6 @@ limit_top = -100
 limit_right = 1380
 limit_bottom = 800
 
-[node name="Scenario1" type="ColorRect" parent="." unique_id=1018995892]
-offset_left = 106.0
-offset_top = 79.0
-offset_right = 501.0
-offset_bottom = 274.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0.17254902)
-
-[node name="TextureButton" type="TextureButton" parent="Scenario1" unique_id=832447925]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 13.0
-offset_right = 207.0
-offset_bottom = 176.0
-
-[node name="Label" type="Label" parent="Scenario1/TextureButton" unique_id=139818585]
-layout_mode = 0
-offset_left = 208.0
-offset_top = 25.0
-offset_right = 414.0
-offset_bottom = 101.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 24
-text = "Scenario # 1
-The hallway"
-
 [node name="Return" type="TextureButton" parent="." unique_id=1420746760]
 offset_left = 32.0
 offset_top = 14.0
@@ -67,4 +62,56 @@ offset_bottom = 78.0
 texture_normal = ExtResource("3_lfg83")
 texture_hover = ExtResource("4_ngqr8")
 
+[node name="Scenario1" type="Button" parent="." unique_id=396785892]
+offset_left = 112.0
+offset_top = 89.0
+offset_right = 498.0
+offset_bottom = 278.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_cg2ot")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lfg83")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hwkfj")
+
+[node name="sprite" type="Sprite2D" parent="Scenario1" unique_id=812047734]
+position = Vector2(80, 80)
+
+[node name="Label" type="Label" parent="Scenario1" unique_id=139818585]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 22.0
+offset_right = 352.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Scenario # 1
+The Hallway"
+
+[node name="Scenario2" type="Button" parent="." unique_id=724141777]
+offset_left = 112.0
+offset_top = 406.0
+offset_right = 498.0
+offset_bottom = 595.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_cg2ot")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lfg83")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hwkfj")
+
+[node name="sprite" type="Sprite2D" parent="Scenario2" unique_id=828239670]
+position = Vector2(80, 80)
+
+[node name="Label" type="Label" parent="Scenario2" unique_id=1544335254]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 22.0
+offset_right = 352.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Scenario # 2
+The Alley"
+
 [connection signal="pressed" from="Return" to="." method="OnReturn"]
+[connection signal="button_down" from="Scenario1" to="." method="OnStartScenario1"]
+[connection signal="pressed" from="Scenario2" to="." method="OnStartScenario1"]

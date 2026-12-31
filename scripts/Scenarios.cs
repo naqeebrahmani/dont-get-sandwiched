@@ -21,6 +21,12 @@ public partial class Scenarios : Node2D
 		}
     }
 
+	
+	public void OnStartScenario1()
+	{
+		GetTree().ChangeSceneToFile("scenes/scenario1.tscn");
+	}
+
 
     public void OnReturn()
     {

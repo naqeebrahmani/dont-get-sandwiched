@@ -1,21 +1,28 @@
 [gd_scene format=3 uid="uid://cdrbvfj4vkyqf"]
 
-[ext_resource type="Texture2D" uid="uid://dehmfxah3hqv4" path="res://assets/scenario_01/dirty-concrete-floor-2k.jpg" id="1_hdxcx"]
-[ext_resource type="PackedScene" uid="uid://ceglgilfngdf4" path="res://assets/scenario_01/light.glb" id="2_16cpe"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wkr3m"]
-albedo_texture = ExtResource("1_hdxcx")
-uv1_scale = Vector3(100, 7.31, 1)
+[ext_resource type="PackedScene" uid="uid://bruk5srqdu4fr" path="res://scenes/player.tscn" id="1_hdxcx"]
+[ext_resource type="PackedScene" uid="uid://dauufnaa73a1p" path="res://scenes/light.tscn" id="2_16cpe"]
 
 [node name="Scenario1" type="Node3D" unique_id=720234036]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1292414752]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -2.2180382e-07, -5.07428)
-size = Vector3(100, 11.14856, 1)
-material = SubResource("StandardMaterial3D_wkr3m")
+[node name="Player" parent="." unique_id=27058569 instance=ExtResource("1_hdxcx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 0, 0)
 
-[node name="light" parent="." unique_id=242252204 instance=ExtResource("2_16cpe")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.872663, 5.5429335, -7.0321236)
+[node name="Level" type="Node" parent="." unique_id=1483963550]
 
-[node name="OmniLight3D" type="OmniLight3D" parent="light" unique_id=1461108728]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5163841, 0)
+[node name="Floor" type="CSGBox3D" parent="Level" unique_id=194949759]
+use_collision = true
+size = Vector3(300, 1, 15)
+
+[node name="Roof" type="CSGBox3D" parent="Level" unique_id=1830209843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+size = Vector3(300, 1, 15)
+
+[node name="Walls" type="Node" parent="Level" unique_id=1628371482]
+
+[node name="SideWall1" type="CSGBox3D" parent="Level/Walls" unique_id=1567252686]
+
+[node name="SideWall2" type="CSGBox3D" parent="Level/Walls" unique_id=1474937222]
+
+[node name="Light" parent="." unique_id=1613888206 instance=ExtResource("2_16cpe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 9.201, 0)

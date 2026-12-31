@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dauufnaa73a1p"]
+
+[ext_resource type="PackedScene" uid="uid://ceglgilfngdf4" path="res://assets/scenario_01/light.glb" id="1_24oxn"]
+
+[node name="Light" type="Node3D" unique_id=1391473445]
+
+[node name="light" parent="." unique_id=242252204 instance=ExtResource("1_24oxn")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1891554566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5009935, 0)
+shadow_enabled = true
