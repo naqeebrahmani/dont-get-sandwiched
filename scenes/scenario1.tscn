@@ -65,7 +65,6 @@ size = Vector3(300, 1, 15)
 
 [node name="Light" parent="Level/Roof" unique_id=1613888206 instance=ExtResource("2_16cpe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, -0.7989998, 0)
-visible = false
 
 [node name="Walls" type="Node" parent="Level" unique_id=1628371482]
 
@@ -130,6 +129,19 @@ material = SubResource("StandardMaterial3D_ilr3n")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -170.514, 5, 0)
 use_collision = true
 size = Vector3(22, 10, 1)
+material = SubResource("StandardMaterial3D_ilr3n")
+
+[node name="FrontWall" type="CSGBox3D" parent="Level/Spawn/Walls" unique_id=1922977904]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -149.5, 5, 0)
+use_collision = true
+size = Vector3(22, 10, 1)
+material = SubResource("StandardMaterial3D_ilr3n")
+
+[node name="FrontWall2" type="CSGBox3D" parent="Level/Spawn/Walls/FrontWall" unique_id=1960575347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0035943985, 0, 0)
+operation = 2
+use_collision = true
+size = Vector3(16.984076, 10, 1)
 material = SubResource("StandardMaterial3D_ilr3n")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Level/Spawn" unique_id=879768673]

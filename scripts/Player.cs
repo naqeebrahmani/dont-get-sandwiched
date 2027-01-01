@@ -9,6 +9,8 @@ public partial class Player : CharacterBody3D
     [Export] float jumpForce = 50.0f;
     [Export] float sensitivity = 1.0f;
 
+    private bool sliding = false;
+
     private AudioStreamPlayer audioStream;
 
     private Camera3D camera;
@@ -23,7 +25,7 @@ public partial class Player : CharacterBody3D
 
     public override void _PhysicsProcess(double delta)
     {   
-        if(Velocity.Y == 0)
+        if(Velocity.Y == 0 && !sliding)
         {
             Vector3 input = new Vector3(0, 0, 0);
 
@@ -52,7 +54,7 @@ public partial class Player : CharacterBody3D
         }
 
         //walk sound
-        if(Velocity.X != 0 && Velocity.Z != 0 && !audioStream.Playing)
+        if(Velocity.X != 0 && Velocity.Z != 0 && !audioStream.Playing && !sliding)
         {
             audioStream.Play();
         }
@@ -73,6 +75,32 @@ public partial class Player : CharacterBody3D
             }
         }
 
+
+        //slide
+        if (Input.IsActionPressed("shift") && Input.IsActionPressed("ctrl") && !sliding)
+        {
+            GetNode<AnimationPlayer>("AnimationPlayer").Play("slide");
+            GetNode<CollisionShape3D>("Collision").Hide();
+
+            audioStream.Stop();
+
+
+            Velocity = new Vector3(Velocity.X * 1.5f, Velocity.Y * 1.5f, Velocity.Z * 1.5f);
+
+
+            sliding = true;
+        }
+
+        if (sliding)
+        {
+            if (GetNode<AnimationPlayer>("AnimationPlayer").CurrentAnimation != "slide")
+            {
+                GetNode<CollisionShape3D>("Collision").Show();
+                sliding = false;
+            }
+        }
+
+
         //gravity
 		if (!IsOnFloor())
 		{
@@ -80,7 +108,7 @@ public partial class Player : CharacterBody3D
 		}
 
 		//jump
-		if (Input.IsActionJustPressed("ui_accept") && IsOnFloor())
+		if (Input.IsActionJustPressed("space") && IsOnFloor() && !sliding)
 		{
 			Velocity = new Vector3(Velocity.X, jumpForce, Velocity.Z);
 

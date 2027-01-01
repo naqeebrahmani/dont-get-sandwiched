@@ -22,8 +22,8 @@ public partial class Scenario1 : Node3D
         
         if(moveWalls && !wallsMoving)
         {
-            leftWall.LinearVelocity = new Vector3(0, 0, 1.0f);
-            rightWall.LinearVelocity = new Vector3(0, 0, -1.0f);
+            //leftWall.LinearVelocity = new Vector3(0, 0, 1.0f);
+            //rightWall.LinearVelocity = new Vector3(0, 0, -1.0f);
             wallsMoving = true;
         }
 
