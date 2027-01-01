@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dn7ii4tarm8ig"
-path.s3tc="res://.godot/imported/beige-limestone-tiles-2k.jpg-e828c8f5e95ef921e5b0e3d2c1e27836.s3tc.ctex"
+uid="uid://dlxggie43oix2"
+path.s3tc="res://.godot/imported/Tiles.jpg-18f1edfc48384c28415918f66f94d7e5.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/scenario_01/beige-limestone-tiles-2k.jpg"
-dest_files=["res://.godot/imported/beige-limestone-tiles-2k.jpg-e828c8f5e95ef921e5b0e3d2c1e27836.s3tc.ctex"]
+source_file="res://assets/scenario_01/Tiles.jpg"
+dest_files=["res://.godot/imported/Tiles.jpg-18f1edfc48384c28415918f66f94d7e5.s3tc.ctex"]
 
 [params]
 

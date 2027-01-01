@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bruk5srqdu4fr" path="res://scenes/player.tscn" id="1_hdxcx"]
 [ext_resource type="Script" uid="uid://dtiomjnpd0s2i" path="res://scripts/Scenario1.cs" id="1_qw7el"]
 [ext_resource type="PackedScene" uid="uid://dauufnaa73a1p" path="res://scenes/light.tscn" id="2_16cpe"]
-[ext_resource type="Texture2D" uid="uid://dn7ii4tarm8ig" path="res://assets/scenario_01/beige-limestone-tiles-2k.jpg" id="3_adqsu"]
+[ext_resource type="Texture2D" uid="uid://dlxggie43oix2" path="res://assets/scenario_01/Tiles.jpg" id="3_nrldn"]
 [ext_resource type="Texture2D" uid="uid://dl5f41mnpvhcm" path="res://assets/scenario_01/e5fac8e0-a8c3-4fab-aab0-3b832d74ecee.jpg" id="4_nrldn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nrldn"]
@@ -19,7 +19,7 @@ sky = SubResource("Sky_ilr3n")
 glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qw7el"]
-albedo_texture = ExtResource("3_adqsu")
+albedo_texture = ExtResource("3_nrldn")
 uv1_scale = Vector3(1, 15, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_adqsu"]
