@@ -34,6 +34,10 @@ size = Vector3(300, 10, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_8lc5i"]
 size = Vector3(300, 10, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lc5i"]
+albedo_color = Color(0.8329021, 0.83290213, 0.83290213, 1)
+albedo_texture = ExtResource("3_nrldn")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ilr3n"]
 albedo_color = Color(2.067836, 2.067836, 2.067836, 1)
 albedo_texture = ExtResource("6_ilr3n")
@@ -45,7 +49,7 @@ script = ExtResource("1_qw7el")
 environment = SubResource("Environment_8lc5i")
 
 [node name="Player" parent="." unique_id=27058569 instance=ExtResource("1_hdxcx")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -166.90685, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -166.90685, 0.8292681, 0)
 
 [node name="Level" type="Node" parent="." unique_id=1483963550]
 
@@ -102,6 +106,7 @@ shape = SubResource("BoxShape3D_8lc5i")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 0, 0)
 use_collision = true
 size = Vector3(20, 1, 20)
+material = SubResource("StandardMaterial3D_8lc5i")
 
 [node name="Roof" type="CSGBox3D" parent="Level/Spawn" unique_id=1961586065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 10, 0)

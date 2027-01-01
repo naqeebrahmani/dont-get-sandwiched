@@ -6,7 +6,7 @@ public partial class Scenario1 : Node3D
 
     private RigidBody3D leftWall;
     private RigidBody3D rightWall;
-    [Export] private float wallSpeed = 1.0f;
+    [Export] private float wallSpeed = 0.08f;
 
     private bool moveWalls = true;
     private bool wallsMoving = false;
@@ -22,8 +22,8 @@ public partial class Scenario1 : Node3D
         
         if(moveWalls && !wallsMoving)
         {
-            //leftWall.LinearVelocity = new Vector3(0, 0, 1.0f);
-            //rightWall.LinearVelocity = new Vector3(0, 0, -1.0f);
+            leftWall.LinearVelocity = new Vector3(0, 0, wallSpeed);
+            rightWall.LinearVelocity = new Vector3(0, 0, -wallSpeed);
             wallsMoving = true;
         }
 

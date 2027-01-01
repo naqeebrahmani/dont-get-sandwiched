@@ -4,6 +4,8 @@ using System;
 public partial class Player : CharacterBody3D
 {
 
+    public bool dead = true;
+
     [Export] float speed = 2.0f;
     [Export] float sprintSpeed = 3.0f;
     [Export] float jumpForce = 50.0f;
@@ -24,105 +26,118 @@ public partial class Player : CharacterBody3D
     }
 
     public override void _PhysicsProcess(double delta)
-    {   
-        if(Velocity.Y == 0 && !sliding)
+    {
+        if (!dead)
         {
-            Vector3 input = new Vector3(0, 0, 0);
 
-            if (Input.IsActionPressed("w"))
+            if(Velocity.Y == 0 && !sliding)
             {
-                input.Z -= 1;
-            }
-            if (Input.IsActionPressed("a"))
-            {
-                input.X -= 1;
-            }
-            if (Input.IsActionPressed("s"))
-            {
-                input.Z += 1;
-            }
-            if (Input.IsActionPressed("d"))
-            {
-                input.X += 1;
+                Vector3 input = new Vector3(0, 0, 0);
+
+                if (Input.IsActionPressed("w"))
+                {
+                    input.Z -= 1;
+                }
+                if (Input.IsActionPressed("a"))
+                {
+                    input.X -= 1;
+                }
+                if (Input.IsActionPressed("s"))
+                {
+                    input.Z += 1;
+                }
+                if (Input.IsActionPressed("d"))
+                {
+                    input.X += 1;
+                }
+
+                input = input.Normalized();
+
+                Vector3 dir = input.Rotated(Vector3.Up, Rotation.Y);
+                
+                Velocity = dir * (Input.IsActionPressed("shift") ? sprintSpeed : speed);
             }
 
-            input = input.Normalized();
+            //walk sound
+            if(Velocity.X != 0 && Velocity.Z != 0 && !audioStream.Playing && !sliding)
+            {
+                audioStream.Play();
+            }
+            else if(Velocity.X == 0 && Velocity.Z == 0 && audioStream.Playing)
+            {
+                audioStream.Stop();
+            }
 
-            Vector3 dir = input.Rotated(Vector3.Up, Rotation.Y);
+            if(Velocity.X != 0 && Velocity.Z != 0)
+            {
+                if (Input.IsActionPressed("shift"))
+                {
+                    audioStream.PitchScale = 1.5f;
+                }
+                else
+                {
+                    audioStream.PitchScale = 1.0f;
+                }
+            }
+
+
+            //slide
+            if (Input.IsActionPressed("shift") && Input.IsActionPressed("ctrl") && !sliding)
+            {
+                GetNode<AnimationPlayer>("AnimationPlayer").Play("slide");
+                GetNode<CollisionShape3D>("Collision").Disabled = true;
+
+                audioStream.Stop();
+
+
+                Velocity = new Vector3(Velocity.X * 1.5f, Velocity.Y * 1.5f, Velocity.Z * 1.5f);
+
+
+                sliding = true;
+            }
+
+            if (sliding)
+            {
+                if (GetNode<AnimationPlayer>("AnimationPlayer").CurrentAnimation != "slide")
+                {
+                    GetNode<CollisionShape3D>("Collision").Disabled = false;
+                    sliding = false;
+                }
+            }
+
+
+            //gravity
+            if (!IsOnFloor())
+            {
+                Velocity += GetGravity() * 0.2f; //multiplying with 0.2 because the player was falling really fast otherwise
+            }
+
+            //jump
+            if (Input.IsActionJustPressed("space") && IsOnFloor() && !sliding)
+            {
+                Velocity = new Vector3(Velocity.X, jumpForce, Velocity.Z);
+
+                //pausing walk audio
+                audioStream.Stop();
+            }
             
-            Velocity = dir * (Input.IsActionPressed("shift") ? sprintSpeed : speed);
+            
+            MoveAndSlide();
+
         }
-
-        //walk sound
-        if(Velocity.X != 0 && Velocity.Z != 0 && !audioStream.Playing && !sliding)
+        else
         {
-            audioStream.Play();
-        }
-        else if(Velocity.X == 0 && Velocity.Z == 0 && audioStream.Playing)
-        {
-            audioStream.Stop();
-        }
-
-        if(Velocity.X != 0 && Velocity.Z != 0)
-        {
-            if (Input.IsActionPressed("shift"))
-            {
-                audioStream.PitchScale = 1.5f;
-            }
-            else
-            {
-                audioStream.PitchScale = 1.0f;
-            }
-        }
-
-
-        //slide
-        if (Input.IsActionPressed("shift") && Input.IsActionPressed("ctrl") && !sliding)
-        {
-            GetNode<AnimationPlayer>("AnimationPlayer").Play("slide");
-            GetNode<CollisionShape3D>("Collision").Hide();
-
+            //stopping walk sound
             audioStream.Stop();
 
+            //displaying the death screen
+            GetNode<CanvasLayer>("DeathScreen").Show();
 
-            Velocity = new Vector3(Velocity.X * 1.5f, Velocity.Y * 1.5f, Velocity.Z * 1.5f);
+            GetNode<AudioStreamPlayer>("DeathScreen/AudioStreamPlayer").Play();
 
-
-            sliding = true;
-        }
-
-        if (sliding)
-        {
-            if (GetNode<AnimationPlayer>("AnimationPlayer").CurrentAnimation != "slide")
-            {
-                GetNode<CollisionShape3D>("Collision").Show();
-                sliding = false;
-            }
         }
 
 
-        //gravity
-		if (!IsOnFloor())
-		{
-			Velocity += GetGravity() * 0.2f; //multiplying with 0.2 because the player was falling really fast otherwise
-		}
-
-		//jump
-		if (Input.IsActionJustPressed("space") && IsOnFloor() && !sliding)
-		{
-			Velocity = new Vector3(Velocity.X, jumpForce, Velocity.Z);
-
-            //pausing walk audio
-            audioStream.Stop();
-		}
-
-
-
-    
-        
-        
-        
-        MoveAndSlide();
     }
 
     public override void _UnhandledInput(InputEvent @event)
