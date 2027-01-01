@@ -5,6 +5,7 @@ public partial class Player : CharacterBody3D
 {
 
     public bool dead = true;
+    private bool showingDeathScreen = false;
 
     [Export] float speed = 2.0f;
     [Export] float sprintSpeed = 3.0f;
@@ -127,13 +128,17 @@ public partial class Player : CharacterBody3D
         }
         else
         {
-            //stopping walk sound
-            audioStream.Stop();
+            //the code in the if statement should only run once thats why i have if (!showingDeathScreen)
+            if (!showingDeathScreen)
+            {
+                //stopping walk sound
+                audioStream.Stop();
+                //displaying the death screen
+                GetNode<CanvasLayer>("DeathScreen").Show();
+                GetNode<AudioStreamPlayer>("DeathScreen/AudioStreamPlayer").Play();   
 
-            //displaying the death screen
-            GetNode<CanvasLayer>("DeathScreen").Show();
-
-            GetNode<AudioStreamPlayer>("DeathScreen/AudioStreamPlayer").Play();
+                showingDeathScreen = true;
+            }
 
         }
 
