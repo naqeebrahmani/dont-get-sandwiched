@@ -100,7 +100,7 @@ public partial class Player : CharacterBody3D
     public override void _UnhandledInput(InputEvent @event)
     {
         //rotating player and camera
-        if(@event is InputEventMouseMotion mouse)
+        if(@event is InputEventMouseMotion mouse && Input.MouseMode != Input.MouseModeEnum.Visible)
         {
             RotationDegrees = new Vector3(RotationDegrees.X, RotationDegrees.Y + mouse.Relative.X * sensitivity * -1, RotationDegrees.Z);
 

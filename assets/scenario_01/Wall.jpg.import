@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dehmfxah3hqv4"
-path.s3tc="res://.godot/imported/dirty-concrete-floor-2k.jpg-6771b2e0e1ddcef6a963b936862368ef.s3tc.ctex"
+uid="uid://dl5f41mnpvhcm"
+path.s3tc="res://.godot/imported/Wall.jpg-7d9ac872cc00d2bd90ec3eb230414ece.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/scenario_01/dirty-concrete-floor-2k.jpg"
-dest_files=["res://.godot/imported/dirty-concrete-floor-2k.jpg-6771b2e0e1ddcef6a963b936862368ef.s3tc.ctex"]
+source_file="res://assets/scenario_01/Wall.jpg"
+dest_files=["res://.godot/imported/Wall.jpg-7d9ac872cc00d2bd90ec3eb230414ece.s3tc.ctex"]
 
 [params]
 

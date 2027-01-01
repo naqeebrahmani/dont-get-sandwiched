@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ce56ug138ym5l"]
 
 [ext_resource type="Script" uid="uid://ddbmy5up23reh" path="res://scripts/Menu.cs" id="1_vjb58"]
-[ext_resource type="Texture2D" uid="uid://dl5f41mnpvhcm" path="res://assets/scenario_01/e5fac8e0-a8c3-4fab-aab0-3b832d74ecee.jpg" id="1_yqeox"]
+[ext_resource type="Texture2D" uid="uid://dl5f41mnpvhcm" path="res://assets/scenario_01/Wall.jpg" id="1_yqeox"]
 
 [node name="Node2D" type="Node2D" unique_id=1111317911]
 script = ExtResource("1_vjb58")
