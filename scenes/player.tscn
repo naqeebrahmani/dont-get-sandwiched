@@ -82,11 +82,11 @@ scale = Vector2(0.24560547, 0.24560547)
 texture = ExtResource("2_g2els")
 
 [node name="Label" type="Label" parent="DeathScreen" unique_id=1003783028]
-offset_left = 981.0
+offset_left = 914.0
 offset_top = 644.0
-offset_right = 1161.0
+offset_right = 1240.0
 offset_bottom = 667.0
-text = "Press enter to try again"
+text = "Press Enter to return to scenario selection"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="DeathScreen" unique_id=554949191]
 stream = ExtResource("3_qhqgy")

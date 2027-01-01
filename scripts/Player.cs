@@ -4,7 +4,7 @@ using System;
 public partial class Player : CharacterBody3D
 {
 
-    public bool dead = true;
+    public bool dead = false;
     private bool showingDeathScreen = false;
 
     [Export] float speed = 2.0f;
@@ -139,6 +139,15 @@ public partial class Player : CharacterBody3D
 
                 showingDeathScreen = true;
             }
+
+
+            //Press enter to continue code
+
+            if (Input.IsActionPressed("enter"))
+            {
+                GetTree().ChangeSceneToFile("scenes/scenarios.tscn");
+            }
+
 
         }
 

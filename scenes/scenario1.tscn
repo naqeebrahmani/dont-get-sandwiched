@@ -49,7 +49,7 @@ script = ExtResource("1_qw7el")
 environment = SubResource("Environment_8lc5i")
 
 [node name="Player" parent="." unique_id=27058569 instance=ExtResource("1_hdxcx")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -166.90685, 0.8292681, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -166.90685, 2.8595066, 0)
 
 [node name="Level" type="Node" parent="." unique_id=1483963550]
 
