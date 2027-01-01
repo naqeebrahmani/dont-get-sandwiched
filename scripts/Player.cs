@@ -31,6 +31,14 @@ public partial class Player : CharacterBody3D
         if (!dead)
         {
 
+            //checking if the player is in the void because they shouldn't be there
+            if (Position.Y < -10)
+            {
+                dead = true;
+            }
+
+
+
             if(Velocity.Y == 0 && !sliding)
             {
                 Vector3 input = new Vector3(0, 0, 0);
