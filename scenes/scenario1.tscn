@@ -1,28 +1,128 @@
 [gd_scene format=3 uid="uid://cdrbvfj4vkyqf"]
 
 [ext_resource type="PackedScene" uid="uid://bruk5srqdu4fr" path="res://scenes/player.tscn" id="1_hdxcx"]
+[ext_resource type="Script" uid="uid://dtiomjnpd0s2i" path="res://scripts/Scenario1.cs" id="1_qw7el"]
 [ext_resource type="PackedScene" uid="uid://dauufnaa73a1p" path="res://scenes/light.tscn" id="2_16cpe"]
+[ext_resource type="Texture2D" uid="uid://dn7ii4tarm8ig" path="res://assets/scenario_01/beige-limestone-tiles-2k.jpg" id="3_adqsu"]
+[ext_resource type="Texture2D" uid="uid://dl5f41mnpvhcm" path="res://assets/scenario_01/e5fac8e0-a8c3-4fab-aab0-3b832d74ecee.jpg" id="4_nrldn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nrldn"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ilr3n"]
+sky_material = SubResource("ProceduralSkyMaterial_nrldn")
+
+[sub_resource type="Environment" id="Environment_8lc5i"]
+background_mode = 2
+sky = SubResource("Sky_ilr3n")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qw7el"]
+albedo_texture = ExtResource("3_adqsu")
+uv1_scale = Vector3(1, 15, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_adqsu"]
+albedo_color = Color(0.71129656, 0.71129656, 0.7112965, 1)
+albedo_texture = ExtResource("4_nrldn")
+uv1_scale = Vector3(20, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ilr3n"]
+size = Vector3(300, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8lc5i"]
+size = Vector3(300, 10, 1)
 
 [node name="Scenario1" type="Node3D" unique_id=720234036]
+script = ExtResource("1_qw7el")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=420967338]
+environment = SubResource("Environment_8lc5i")
 
 [node name="Player" parent="." unique_id=27058569 instance=ExtResource("1_hdxcx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -166.90685, 0, 0)
 
 [node name="Level" type="Node" parent="." unique_id=1483963550]
 
 [node name="Floor" type="CSGBox3D" parent="Level" unique_id=194949759]
 use_collision = true
 size = Vector3(300, 1, 15)
+material = SubResource("StandardMaterial3D_qw7el")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Level/Floor" unique_id=2101652463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -126.82679, 0, 0)
+operation = 2
+size = Vector3(1.4110107, 1, 15)
 
 [node name="Roof" type="CSGBox3D" parent="Level" unique_id=1830209843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 size = Vector3(300, 1, 15)
 
+[node name="Light" parent="Level/Roof" unique_id=1613888206 instance=ExtResource("2_16cpe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, -0.7989998, 0)
+visible = false
+
 [node name="Walls" type="Node" parent="Level" unique_id=1628371482]
 
-[node name="SideWall1" type="CSGBox3D" parent="Level/Walls" unique_id=1567252686]
+[node name="SideWall1" type="RigidBody3D" parent="Level/Walls" unique_id=232768777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+collision_mask = 0
+gravity_scale = 0.0
 
-[node name="SideWall2" type="CSGBox3D" parent="Level/Walls" unique_id=1474937222]
+[node name="CSGbox" type="CSGBox3D" parent="Level/Walls/SideWall1" unique_id=1567252686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+size = Vector3(300, 10, 1)
+material = SubResource("StandardMaterial3D_adqsu")
 
-[node name="Light" parent="." unique_id=1613888206 instance=ExtResource("2_16cpe")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 9.201, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Walls/SideWall1" unique_id=148461226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+shape = SubResource("BoxShape3D_ilr3n")
+
+[node name="SideWall2" type="RigidBody3D" parent="Level/Walls" unique_id=147359910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+collision_mask = 0
+gravity_scale = 0.0
+
+[node name="CSGbox" type="CSGBox3D" parent="Level/Walls/SideWall2" unique_id=1474937222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+size = Vector3(300, 10, 1)
+material = SubResource("StandardMaterial3D_adqsu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Walls/SideWall2" unique_id=1771233435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+shape = SubResource("BoxShape3D_8lc5i")
+
+[node name="Spawn" type="Node" parent="Level" unique_id=2027663241]
+
+[node name="Floor" type="CSGBox3D" parent="Level/Spawn" unique_id=6083576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 0, 0)
+use_collision = true
+size = Vector3(20, 1, 20)
+
+[node name="Roof" type="CSGBox3D" parent="Level/Spawn" unique_id=1961586065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 10, 0)
+use_collision = true
+size = Vector3(20, 1, 20)
+
+[node name="Light" parent="Level/Spawn/Roof" unique_id=1391473445 instance=ExtResource("2_16cpe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6399689, -0.7989998, 0)
+
+[node name="Walls" type="Node" parent="Level/Spawn" unique_id=275354536]
+
+[node name="SideWall1" type="CSGBox3D" parent="Level/Spawn/Walls" unique_id=2132475549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 4.7487793, -10.5)
+use_collision = true
+size = Vector3(20, 10, 1)
+
+[node name="SideWall2" type="CSGBox3D" parent="Level/Spawn/Walls" unique_id=721144524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 4.749, 10.5)
+use_collision = true
+size = Vector3(20, 10, 1)
+
+[node name="BackWall" type="CSGBox3D" parent="Level/Spawn/Walls" unique_id=1273735068]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -170.514, 5, 0)
+use_collision = true
+size = Vector3(22, 10, 1)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Level/Spawn" unique_id=879768673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160.67238, 3.8630223, 0)
