@@ -8,7 +8,7 @@ public partial class Scenario1 : Node3D
     private RigidBody3D rightWall;
     [Export] private float wallSpeed = 0.08f;
 
-    private bool moveWalls = true;
+    private bool moveWalls = false;
     private bool wallsMoving = false;
 
 
@@ -79,6 +79,20 @@ public partial class Scenario1 : Node3D
 
     }
 
+
+    public void OnStartBodyEntered(Node3D body)
+    {
+        if (!moveWalls)
+        {
+            //this will start moving the walls
+            moveWalls = true;
+
+            //closing the wall behind the player so they can't go back
+            GetNode<CsgBox3D>("Level/Spawn/Walls/FrontWall/FrontWall2").Hide();
+            GetNode<AudioStreamPlayer3D>("Level/Start/AudioStreamPlayer3D").Play();            
+        }
+
+    }
     
     
 }
