@@ -8,7 +8,7 @@ public partial class Scenario1 : Node3D
     private RigidBody3D rightWall;
     [Export] private float wallSpeed = 0.08f;
 
-    private bool moveWalls = false;
+    private bool moveWalls = true;
     private bool wallsMoving = false;
 
 
