@@ -19,6 +19,9 @@ background_mode = 2
 sky = SubResource("Sky_ilr3n")
 glow_enabled = true
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4utro"]
+radius = 0.51
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qw7el"]
 albedo_texture = ExtResource("3_nrldn")
 uv1_scale = Vector3(1, 15, 1)
@@ -50,6 +53,12 @@ environment = SubResource("Environment_8lc5i")
 
 [node name="Player" parent="." unique_id=27058569 instance=ExtResource("1_hdxcx")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -166.90685, 2.8595066, 0)
+
+[node name="Area3D" type="Area3D" parent="Player" unique_id=240209307]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/Area3D" unique_id=1926296636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_4utro")
 
 [node name="Level" type="Node" parent="." unique_id=1483963550]
 

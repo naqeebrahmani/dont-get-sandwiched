@@ -14,6 +14,7 @@ public partial class Scenario1 : Node3D
 
     //player
     private Player player;
+    private Area3D playerArea3D;
 
 
     public override void _Ready()
@@ -23,6 +24,7 @@ public partial class Scenario1 : Node3D
 
         //getting the player
         player = GetNode<Player>("Player");
+        playerArea3D = GetNode<Area3D>("Player/Area3D");
     }
 
     public override void _Process(double delta)
@@ -35,7 +37,23 @@ public partial class Scenario1 : Node3D
             wallsMoving = true;
         }
 
-        GD.Print(player.Position);
+        
+        //checking if the player is colliding with both walls 
+
+        var bodiesOverlappingPlayer = playerArea3D.GetOverlappingBodies();
+        foreach (Node3D body in bodiesOverlappingPlayer)
+        {
+            if (body.Name == "SideWall1")
+            {
+                foreach (Node3D b in bodiesOverlappingPlayer)
+                {
+                    if (b.Name == "SideWall2")
+                    {
+                        player.dead = true;
+                    }
+                }
+            }
+        }
 
     }
 
