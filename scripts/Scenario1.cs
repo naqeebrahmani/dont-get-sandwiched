@@ -8,12 +8,13 @@ public partial class Scenario1 : Node3D
     private RigidBody3D rightWall;
     [Export] private float wallSpeed = 0.08f;
 
-    private bool moveWalls = true;
+    private bool moveWalls = false;
     private bool wallsMoving = false;
 
 
     //player
     private Player player;
+    private bool playerCanDie = true;
     private Area3D playerArea3D;
 
 
@@ -37,19 +38,40 @@ public partial class Scenario1 : Node3D
             wallsMoving = true;
         }
 
-        
+
+        //stopping the walls if they're near the center
+        //checking only the position of one wall because they have the same velocity
+        if (leftWall.Position.DistanceTo(new Vector3(0, 0, 0)) < 0.5)
+        {
+            leftWall.LinearVelocity = new Vector3(0, 0, 0);
+            rightWall.LinearVelocity = new Vector3(0, 0, 0);
+            wallsMoving = false;
+            moveWalls = false;
+
+        }
+
+        //changing the variable playerCanDie
+        if (leftWall.Position.DistanceTo(new Vector3(0, 0, 0)) < 0.85)
+        {
+            playerCanDie = false;
+        }
+
+
         //checking if the player is colliding with both walls 
 
-        var bodiesOverlappingPlayer = playerArea3D.GetOverlappingBodies();
-        foreach (Node3D body in bodiesOverlappingPlayer)
+        if (playerCanDie)
         {
-            if (body.Name == "SideWall1")
+                    var bodiesOverlappingPlayer = playerArea3D.GetOverlappingBodies();
+            foreach (Node3D body in bodiesOverlappingPlayer)
             {
-                foreach (Node3D b in bodiesOverlappingPlayer)
+                if (body.Name == "SideWall1")
                 {
-                    if (b.Name == "SideWall2")
+                    foreach (Node3D b in bodiesOverlappingPlayer)
                     {
-                        player.dead = true;
+                        if (b.Name == "SideWall2")
+                        {
+                            player.dead = true;
+                        }
                     }
                 }
             }
