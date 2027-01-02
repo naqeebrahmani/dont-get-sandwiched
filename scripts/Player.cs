@@ -43,19 +43,19 @@ public partial class Player : CharacterBody3D
             {
                 Vector3 input = new Vector3(0, 0, 0);
 
-                if (Input.IsActionPressed("w"))
+                if (Input.IsActionPressed("move_forward"))
                 {
                     input.Z -= 1;
                 }
-                if (Input.IsActionPressed("a"))
+                if (Input.IsActionPressed("move_left"))
                 {
                     input.X -= 1;
                 }
-                if (Input.IsActionPressed("s"))
+                if (Input.IsActionPressed("move_backward"))
                 {
                     input.Z += 1;
                 }
-                if (Input.IsActionPressed("d"))
+                if (Input.IsActionPressed("move_right"))
                 {
                     input.X += 1;
                 }
@@ -64,7 +64,7 @@ public partial class Player : CharacterBody3D
 
                 Vector3 dir = input.Rotated(Vector3.Up, Rotation.Y);
                 
-                Velocity = dir * (Input.IsActionPressed("shift") ? sprintSpeed : speed);
+                Velocity = dir * (Input.IsActionPressed("sprint") ? sprintSpeed : speed);
             }
 
             //walk sound
@@ -79,7 +79,7 @@ public partial class Player : CharacterBody3D
 
             if(Velocity.X != 0 && Velocity.Z != 0)
             {
-                if (Input.IsActionPressed("shift"))
+                if (Input.IsActionPressed("sprint"))
                 {
                     audioStream.PitchScale = 1.5f;
                 }
@@ -91,7 +91,7 @@ public partial class Player : CharacterBody3D
 
 
             //slide
-            if (Input.IsActionPressed("shift") && Input.IsActionPressed("ctrl") && !sliding)
+            if (Input.IsActionPressed("sprint") && Input.IsActionPressed("crouch") && !sliding)
             {
                 GetNode<AnimationPlayer>("AnimationPlayer").Play("slide");
                 GetNode<CollisionShape3D>("Collision").Disabled = true;
@@ -122,7 +122,7 @@ public partial class Player : CharacterBody3D
             }
 
             //jump
-            if (Input.IsActionJustPressed("space") && IsOnFloor() && !sliding)
+            if (Input.IsActionJustPressed("jump") && IsOnFloor() && !sliding)
             {
                 Velocity = new Vector3(Velocity.X, jumpForce, Velocity.Z);
 
